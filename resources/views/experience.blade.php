@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -6,12 +6,12 @@
 
     <title>Experience & Education | Murad Hajjaj</title>
 
-    <meta name="description" content="Murad Hajjaj's professional experience and education — from software engineering studies to backend development, IT support, and field operations roles.">
+    <meta name="description" content="Murad Hajjaj's professional experience and education â€” from software engineering studies to backend development, IT support, and field operations roles.">
     <meta property="og:title" content="Experience & Education | Murad Hajjaj">
     <meta property="og:description" content="Academic foundation in software engineering combined with practical development and operations experience.">
     <meta property="og:type" content="website">
 
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>Murad-Mohd💻</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>Murad-Mohdًں’»</text></svg>">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
