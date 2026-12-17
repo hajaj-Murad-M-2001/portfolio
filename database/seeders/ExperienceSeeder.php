@@ -68,7 +68,7 @@ class ExperienceSeeder extends Seeder
             [
                 'category'     => 'Operations & Finance',
                 'title'        => 'Junior Accountant & Cashier',
-                'subtitle'     => 'Saqalla Sweets · Gaza Strip, Palestine',
+                'subtitle'     => 'Sezon mall · Gaza Strip, Palestine',
                 'period_label' => 'Feb 2022 – Oct 2023',
                 'start_date'   => '2022-02-01',
                 'description'  => 'Managed financial records and accounts using the Al-Aseel Accounting System with a zero-error rate. Facilitated procurement, reviewed supplier invoices, and reconciled inventory for full resource accountability.',
