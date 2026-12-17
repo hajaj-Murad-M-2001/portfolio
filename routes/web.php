@@ -6,20 +6,33 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ExperienceController;
 use App\Models\Project;
 
-// عرض الصفحة الرئيسية للبورتفوليو مع جلب المشاريع والمهارات
+// Display the portfolio homepage
 Route::get('/', [HomeController::class, 'index']);
 
-// استقبال وحفظ رسائل نموذج الاتصال
-Route::post('/contact', [HomeController::class, 'storeMessage'])->name('contact.store');
+// Handle contact form submissions
+Route::post('/contact', [HomeController::class, 'storeMessage'])
+    ->name('contact.store');
 
-// عرض صفحة About عبر AboutController لتمرير متغير $stats
-Route::get('/about', [AboutController::class, 'index'])->name('about');
+// Display the About page
+Route::get('/about', [AboutController::class, 'index'])
+    ->name('about');
 
-// عرض صفحة المشاريع
+// Display English portfolio projects only
 Route::get('/projects', function () {
-    $projects = Project::all(); 
+    $projects = Project::whereIn('github', [
+        'https://github.com/hajaj-Murad-M-2001/NexaBill',
+        'https://github.com/hajaj-Murad-M-2001/document-assistant',
+        'https://github.com/hajaj-Murad-M-2001/crm-system',
+        'https://github.com/hajaj-Murad-M-2001/support-tickets',
+        'https://github.com/hajaj-Murad-M-2001/inventory-ms',
+        'https://github.com/hajaj-Murad-M-2001/finance-dashboard',
+        'https://github.com/hajaj-Murad-M-2001/job-app-tracker',
+        'https://github.com/hajaj-Murad-M-2001/clean-blog',
+    ])->orderBy('sort_order')->get();
+
     return view('projects', compact('projects'));
 })->name('projects');
 
-// عرض صفحة Experience عبر ExperienceController
-Route::get('/experience', [ExperienceController::class, 'index'])->name('experience');
+// Display the Experience page
+Route::get('/experience', [ExperienceController::class, 'index'])
+    ->name('experience');
