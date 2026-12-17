@@ -173,7 +173,9 @@
         <!-- Stats -->
         <section class="grid grid-cols-1 sm:grid-cols-[1.4fr_1fr] gap-4">
             <div class="bg-[#4F5BFF] rounded-3xl p-8 text-white shadow-lg shadow-[#4F5BFF]/20 flex flex-col justify-center">
-                <span class="text-4xl md:text-5xl font-heading text-white">6+</span>
+               <span class="text-4xl md:text-5xl font-heading text-white">
+    {{ $projectsCount }}+
+</span>
                 <span class="text-sm text-white/90 mt-2 font-medium">Major projects shipped</span>
             </div>
 
@@ -191,6 +193,91 @@
         </section>
 
     </main>
+
+        <!-- Featured Projects -->
+        <section id="featured-projects" class="space-y-8">
+
+            <div class="flex flex-wrap justify-between items-end gap-4">
+                <div class="space-y-2">
+                    <span class="font-casual text-[#4F5BFF] text-2xl">My recent work</span>
+                    <h2 class="text-3xl sm:text-4xl font-heading text-slate-900 dark:text-white">
+                        Featured Projects
+                    </h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 max-w-lg">
+                        A selection of applications and systems I've built using modern technologies.
+                    </p>
+                </div>
+
+                <a href="{{ route('projects') }}"
+                   class="text-sm font-bold text-[#4F5BFF] hover:underline">
+                    View All Projects →
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                @forelse ($featuredProjects as $project)
+                    <article class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+
+                        <div class="flex justify-between items-center gap-3 mb-5">
+                            <span class="text-xs font-bold text-[#4F5BFF] bg-[#4F5BFF]/10 px-3 py-1.5 rounded-full">
+                                {{ $project->category }}
+                            </span>
+
+                            @if ($project->is_featured)
+                                <span class="text-xs font-bold text-amber-500">
+                                    ★ Featured
+                                </span>
+                            @endif
+                        </div>
+
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-[#4F5BFF] transition-colors">
+                            {{ $project->title }}
+                        </h3>
+
+                        <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400 min-h-20">
+                            {{ $project->description }}
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mt-5">
+                            @foreach (array_slice($project->technologies ?? [], 0, 4) as $technology)
+                                <span class="text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2.5 py-1 rounded-lg">
+                                    {{ $technology }}
+                                </span>
+                            @endforeach
+                        </div>
+
+                        <div class="flex items-center gap-4 mt-7 pt-5 border-t border-slate-100 dark:border-slate-800">
+                            @if ($project->link)
+                                <a href="{{ $project->link }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="text-sm font-bold text-[#4F5BFF] hover:underline">
+                                    Live Demo →
+                                </a>
+                            @endif
+
+                            @if ($project->github)
+                                <a href="{{ $project->github }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-[#4F5BFF]">
+                                    GitHub
+                                </a>
+                            @endif
+                        </div>
+                    </article>
+                @empty
+                    <p class="text-slate-500 dark:text-slate-400">
+                        Projects will be available soon.
+                    </p>
+                @endforelse
+
+            </div>
+        </section>
+
+
+
 
     <!-- Footer -->
     <footer class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-32 text-center text-slate-500 dark:text-slate-400 text-xs">
@@ -289,7 +376,7 @@
                         website_url: document.getElementById('website_url').value
                     };
 
-                    fetch('/api/contact', {
+                    fetch('{{ route('contact.store') }}', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
