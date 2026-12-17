@@ -195,7 +195,7 @@
     </main>
 
         <!-- Featured Projects -->
-        <section id="featured-projects" class="space-y-8">
+       <section id="featured-projects" class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
 
             <div class="flex flex-wrap justify-between items-end gap-4">
                 <div class="space-y-2">

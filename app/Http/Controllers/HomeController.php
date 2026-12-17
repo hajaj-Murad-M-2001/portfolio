@@ -9,17 +9,33 @@ use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
+    private function portfolioProjects()
+    {
+        return Project::whereIn('github', [
+            'https://github.com/hajaj-Murad-M-2001/NexaBill',
+            'https://github.com/hajaj-Murad-M-2001/document-assistant',
+            'https://github.com/hajaj-Murad-M-2001/crm-system',
+            'https://github.com/hajaj-Murad-M-2001/support-tickets',
+            'https://github.com/hajaj-Murad-M-2001/inventory-ms',
+            'https://github.com/hajaj-Murad-M-2001/finance-dashboard',
+            'https://github.com/hajaj-Murad-M-2001/job-app-tracker',
+            'https://github.com/hajaj-Murad-M-2001/clean-blog',
+        ]);
+    }
+
     public function index()
     {
-        $projects = Project::latest()->get();
+        $projects = $this->portfolioProjects()
+            ->orderBy('sort_order')
+            ->get();
 
-        $featuredProjects = Project::query()
+        $featuredProjects = $this->portfolioProjects()
             ->orderByDesc('is_featured')
             ->orderBy('sort_order')
             ->take(3)
             ->get();
 
-        $projectsCount = Project::count();
+        $projectsCount = $projects->count();
 
         $skills = Skill::all();
 
@@ -40,12 +56,6 @@ class HomeController extends Controller
             'website_url' => ['nullable', 'max:0'],
         ]);
 
-        if (!empty($data['website_url'])) {
-            return response()->json([
-                'message' => 'تم رفض الطلب.',
-            ], 422);
-        }
-
         unset($data['website_url']);
 
         Message::create([
@@ -54,15 +64,14 @@ class HomeController extends Controller
             'user_agent' => $request->userAgent(),
         ]);
 
+        $successMessage = 'Your message has been sent successfully. Thank you!';
+
         if ($request->expectsJson()) {
             return response()->json([
-                'message' => 'تم إرسال رسالتك بنجاح، شكرًا لك!',
-            ], 201);
+                'message' => $successMessage,
+            ]);
         }
 
-        return back()->with(
-            'success',
-            'تم إرسال رسالتك بنجاح، شكرًا لك!'
-        );
+        return back()->with('success', $successMessage);
     }
 }
